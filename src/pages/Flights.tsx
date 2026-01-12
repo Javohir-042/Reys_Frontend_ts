@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { FlightService } from "../Services/api.service";
 import type { IFlight, FlightDto } from "../types/api";
 import { FlightForm } from "../components/FlightForm";
@@ -7,7 +7,6 @@ function Flights() {
   const [flights, setFlights] = useState<IFlight[]>([]);
   const [editingFlight, setEditingFlight] = useState<IFlight | null>(null);
 
-  // Ma'lumotlarni yuklash funksiyasi
   const loadFlights = async () => {
     try {
       const data = await FlightService.getAll();
@@ -21,19 +20,15 @@ function Flights() {
     loadFlights();
   }, []);
 
-  // Vaqtni siz xohlagandek "2026-01-10 18:05" formatida ko'rsatish
   const displayTime = (dateString: string) => {
     if (!dateString) return "Noma'lum";
-    // T harfini bo'shliq bilan almashtiradi va soniyalarni olib tashlaydi
     return dateString.replace("T", " ").slice(0, 16);
   };
 
-  // Forma yuborilganda ishlaydigan mantiq
   const handleFlightSubmit = async (data: FlightDto) => {
     try {
       const payload = {
         ...data,
-        // Inputdan kelgan vaqtni backend uchun ISO formatiga o'tkazish
         departureTime: new Date(data.departureTime).toISOString(),
         arrivalTime: new Date(data.arrivalTime).toISOString(),
       };
@@ -44,8 +39,8 @@ function Flights() {
         await FlightService.create(payload);
       }
 
-      setEditingFlight(null); // Formani tozalash uchun tahrirlashni yopish
-      loadFlights(); // Ro'yxatni yangilash
+      setEditingFlight(null); 
+      loadFlights(); 
       alert("Muvaffaqiyatli saqlandi!");
     } catch (err: any) {
       alert("Xatolik yuz berdi: " + (err.response?.data?.message || "Xatolik"));
@@ -58,7 +53,6 @@ function Flights() {
         Airport Management
       </h2>
 
-      {/* Reys yaratish va tahrirlash formasi */}
       <div className="max-w-4xl mx-auto">
         <FlightForm
           onSubmit={handleFlightSubmit}
@@ -68,7 +62,6 @@ function Flights() {
         />
       </div>
 
-      {/* Reyslar ro'yxati (2 tadan joylashadi) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {flights.map((f) => (
           <div
